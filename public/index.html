@@ -873,6 +873,7 @@ $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
     note('Saving...');NET.account.setProfile(me.n,me.st,me.pi||null).then(()=>{view='';ver++;toast('Saved');over()},()=>note('Could not save. Try again.'));return}
   if(d.a==='nopic'){const p=me.pi;if(!p)return;note('Removing...');NET.account.setProfile(me.n||'Farmer',me.st,null).then(()=>{me.pi='';share();NET.account.dropPicture().catch(()=>{});amsg='Picture removed.';ver++;over()},()=>note('Could not remove it. Try again.'));return}
   if(d.a==='logout'){NET.account.signOut().catch(()=>{}).then(()=>{user=null;me.pi='';saves=saves.filter(x=>!x.on);pickSave=saves[0]?.id||'';store();ver++;over()});return}
+  if(d.a==='find'){const v=$('sid').value.trim().toLowerCase();if(!/^[a-z0-9]{4,12}$/.test(v)){findMsg='That does not look like a save code.'}else{findMsg='Looking...';pull([v]).then(q=>{findMsg=q.length?'Save loaded.':'No save has that code.';if(q.length)pickSave=v},()=>{findMsg='Could not reach the server. Try again.'})}}
   if(d.a==='fresh'){code='';view='';NET.mark('');ver++;return over()}
   if(d.np){pubNew=+d.np;b.parentNode.querySelectorAll('button').forEach(q=>{q.classList.toggle('on',q===b);q.setAttribute('aria-pressed',q===b)});return}
   if(d.pb&&hosting){G.pb=+d.pb;beacon()}
