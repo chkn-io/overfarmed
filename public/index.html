@@ -73,7 +73,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .prev{display:flex;justify-content:center;align-items:center;gap:18px;background:linear-gradient(#bfe6f5 62%,#8cc152 63%);border-radius:16px;padding:6px;margin:10px 0}.prev>img:first-child{width:110px;height:130px}.prev .pic{width:92px;height:92px;border:4px solid #fff}
 .row{display:flex;align-items:center;gap:6px;margin:6px 0;text-align:left;font-size:13px}.row>span{flex:none;width:58px;line-height:1.1}.row div{display:flex;gap:4px;overflow-x:auto;padding:3px;scrollbar-width:thin}.row button{flex:none;width:44px;height:44px;padding:0;border:3px solid #0000;background:#efd9a8;display:grid;place-items:center}.row button i{width:28px;height:28px;border-radius:50%;border:2px solid #fff}.row button img{width:36px;height:38px;object-fit:cover;object-position:top}.row .on{border-color:var(--ink);background:var(--sun)}
 #name{margin-bottom:14px}.card .file{display:flex;align-items:center;line-height:1.2;justify-content:center;min-height:44px;border-radius:12px;background:#efd9a8;cursor:pointer;margin:0!important;font-size:15px!important;text-align:center!important}.file:focus-within{outline:3px solid #1c6fd1}.file input{position:absolute;opacity:0;width:1px;height:1px}
-.join{display:flex;gap:8px}.join input{flex:1;text-transform:uppercase;letter-spacing:.12em}.join button{background:#efd9a8;padding:0 20px;font-size:17px}.room{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 2px}.room b{font:400 26px/1 'Lilita One',Nunito,sans-serif;letter-spacing:.1em}.room button{background:#efd9a8;padding:0 16px;font-size:15px}
+.join{display:flex;gap:8px}.join input{flex:1;text-transform:uppercase;letter-spacing:.12em}.join button{background:#efd9a8;padding:0 20px;font-size:17px}
+.room{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 6px}.room b{font:400 28px/1 'Lilita One',Nunito,sans-serif;letter-spacing:.1em}.room button{background:#efd9a8;padding:0 16px;font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#efd9a8;border-radius:14px;padding:4px;margin:8px 0}.seg button{background:none;font-size:15px}.seg .on{background:var(--ink);color:#fff}
+#pubs{display:grid;gap:6px;max-height:190px;overflow:auto}#pubs button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;background:#efd9a8;padding:6px 14px;font-size:13px;line-height:1.25}#pubs b{font-size:16px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pubs span{grid-row:2}#pubs em{grid-row:1/3;grid-column:2;font:400 18px/1 'Lilita One',Nunito,sans-serif;color:var(--red)}#pubs :disabled{opacity:.55}
+.card .sub{display:block;text-align:left;font-size:15px;font-weight:900;margin:20px 0 6px}.bad{color:#a3261a;font-size:15px}
 .go{width:100%;min-height:56px;background:var(--red);color:#fff;font:400 24px/1 'Lilita One',Nunito,sans-serif;box-shadow:0 5px 0 #97241a}
 .go:active{transform:translateY(3px);box-shadow:0 2px 0 #97241a}
 .party{list-style:none;margin:10px 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 4px;font-size:13px;line-height:1.1}.party li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.party img{display:block;width:44px;height:52px;margin:0 auto}.party em{font-style:normal;display:block;font-size:13px;color:#8a5230}.party .ok em{color:#3d7426}.party .bot{opacity:.6}
@@ -204,9 +208,9 @@ function roam(G,crew,dt,rnd){
     s.x=a[0];s.y=a[1]});
   for(const c of crew)if(c.job>=AN&&G.an[c.job-AN][5]>0&&G.pc[c.id])G.pc[c.id][0]=c.q;
 }
-const newG=(lv=0)=>({v:6,ph:'lobby',pg:'0'.repeat(20),gid:'',sel:0,g:1,lv,t:TIME[sub(lv)],d:0,m:0,cb:0,late:0,go:goals(5,lv),n:5,st:[3,4,4,5].slice(stg(lv),stg(lv)+1).flatMap(q=>[q,q,q,q,q,q+1,q+3]),pl:ST.slice(0,10).map(()=>[-1,0,0]),ws:ST.map(()=>0),cd:ST.map(()=>0),ck:[0,1,2,3].map(()=>[[],0,0]),bd:[0,1,2].map(()=>[-1,0]),an:herd(lv),or:[],nx:0,oid:0,b:[],pc:{}});
+const newG=(lv=0)=>({v:7,pb:0,ph:'lobby',pg:'0'.repeat(20),gid:'',sel:0,g:1,lv,t:TIME[sub(lv)],d:0,m:0,cb:0,late:0,go:goals(5,lv),n:5,st:[3,4,4,5].slice(stg(lv),stg(lv)+1).flatMap(q=>[q,q,q,q,q,q+1,q+3]),pl:ST.slice(0,10).map(()=>[-1,0,0]),ws:ST.map(()=>0),cd:ST.map(()=>0),ck:[0,1,2,3].map(()=>[[],0,0]),bd:[0,1,2].map(()=>[-1,0]),an:herd(lv),or:[],nx:0,oid:0,b:[],pc:{}});
 function startDay(G,lv){
-  setStage(lv);const keep={g:G.g+1,n:G.n,pg:G.pg,gid:G.gid,sel:lv};
+  setStage(lv);const keep={g:G.g+1,n:G.n,pg:G.pg,gid:G.gid,pb:G.pb,sel:lv};
   const b=G.b.map(v=>[-1,0,v[2]+1]),pc={};for(const k in G.pc)pc[k]=[G.pc[k][0],0,-1];
   Object.assign(G,newG(lv),keep,{ph:'play',b,pc});G.go=goals(G.n,lv);
 }
@@ -320,9 +324,9 @@ const COL=['#e2503f','#2f7fd6','#f2a71b','#8a4fc0','#1f9d8a','#e56aa6','#5b6b7a'
 const BOTS=['Pip','Moss','Juno','Tully','Fern','Otis','Bea','Rusty','Nell','Gus','Ivy','Hob','Dot','Wren'];
 const CALL=['Need water!','Need wood!','Need eggs!','Pot is burning!','Nice work!'];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let hsL=[];
+let hsL=[],ver=0;
 let G=newG(),room=null,myId='me',hosting=true,peers=[],listenUntil=0,joined=false,mode='seed',seed=0,panel='title',lastHtml={},near=-1,aim=null,mapOn=false,full=false,rec=-1;
-let user=null,view='',ver=0,amsg='',busyA=false;
+let user=null,view='',amsg='',busyA=false,mailTo='',mailAt=0;
 const me={st:'',pi:'',x:750,y:540,n:'',c:Math.floor(Math.random()*8),at:Date.now(),job:-1,k:0,q:1,say:[0,0],rd:0,away:0};
 try{const s=JSON.parse(localStorage.getItem('fbf')||'{}');if(s.n)me.n=String(s.n).slice(0,12);if(s.c>=0&&s.c<8)me.c=s.c;if(STYLE.test(s.st))me.st=s.st}catch{}
 if(!STYLE.test(me.st))me.st=`${Math.floor(Math.random()*6)}${me.c}0${1+Math.floor(Math.random()*5)}${Math.floor(Math.random()*4)}00`;me.c=+me.st[1];
@@ -352,7 +356,7 @@ function humans(){
   return[...(joined&&!me.away?[mine]:[]),...o].sort((a,b)=>a.at0-b.at0||(a.id<b.id?-1:1));
 }
 const N=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b,I=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
-const good=s=>!!s&&s.v===6&&I(s.lv,0,19)&&I(s.sel,0,19)&&/^[0-3]{20}$/.test(s.pg)&&/^[a-z0-9]{0,12}$/.test(s.gid)&&['lobby','map','play','won','lost'].includes(s.ph)&&[s.st,s.pl,s.ws,s.cd,s.ck,s.bd,s.or,s.b,s.go].every(Array.isArray)&&s.st.length===7&&s.st.every(v=>N(v,0,1e6))&&s.go.length===3&&s.go.every(v=>N(v,0,1e6))&&s.pl.length===10&&s.pl.every(p=>Array.isArray(p)&&I(p[0],-1,3)&&I(p[1],0,3)&&N(p[2],0,2))&&s.ws.length===35&&s.cd.length===35&&Array.isArray(s.an)&&s.an.length===6&&s.an.every(a=>Array.isArray(a)&&a.length===7&&a.every(v=>N(v,-1e4,1e7)))&&s.ck.length===4&&s.ck.every(p=>Array.isArray(p)&&Array.isArray(p[0])&&p[0].length<5&&p[0].every(x=>I(x,0,23))&&I(p[1],0,4)&&(p[1]===0||p[1]>2||made(p[0])>=0))&&s.bd.length===3&&s.bd.every(b=>Array.isArray(b)&&I(b[0],-1,23))&&s.or.length<7&&s.or.every(o=>Array.isArray(o)&&WHO[o[1]]&&I(o[4],0,7))&&s.b.length<16&&s.b.every(b=>Array.isArray(b)&&I(b[0],-1,34)&&I(b[1],0,3))&&!!s.pc&&typeof s.pc==='object';
+const good=s=>!!s&&s.v===7&&I(s.pb,0,1)&&I(s.lv,0,19)&&I(s.sel,0,19)&&/^[0-3]{20}$/.test(s.pg)&&/^[a-z0-9]{0,12}$/.test(s.gid)&&['lobby','map','play','won','lost'].includes(s.ph)&&[s.st,s.pl,s.ws,s.cd,s.ck,s.bd,s.or,s.b,s.go].every(Array.isArray)&&s.st.length===7&&s.st.every(v=>N(v,0,1e6))&&s.go.length===3&&s.go.every(v=>N(v,0,1e6))&&s.pl.length===10&&s.pl.every(p=>Array.isArray(p)&&I(p[0],-1,3)&&I(p[1],0,3)&&N(p[2],0,2))&&s.ws.length===35&&s.cd.length===35&&Array.isArray(s.an)&&s.an.length===6&&s.an.every(a=>Array.isArray(a)&&a.length===7&&a.every(v=>N(v,-1e4,1e7)))&&s.ck.length===4&&s.ck.every(p=>Array.isArray(p)&&Array.isArray(p[0])&&p[0].length<5&&p[0].every(x=>I(x,0,23))&&I(p[1],0,4)&&(p[1]===0||p[1]>2||made(p[0])>=0))&&s.bd.length===3&&s.bd.every(b=>Array.isArray(b)&&I(b[0],-1,23))&&s.or.length<7&&s.or.every(o=>Array.isArray(o)&&WHO[o[1]]&&I(o[4],0,7))&&s.b.length<16&&s.b.every(b=>Array.isArray(b)&&I(b[0],-1,34)&&I(b[1],0,3))&&!!s.pc&&typeof s.pc==='object';
 let src=null;
 function elect(hs){
   if(!room||!joined&&!hs.length){hosting=!room||hosting;return}
@@ -366,19 +370,32 @@ function elect(hs){
   if(!was&&hosting)G=JSON.parse(JSON.stringify(G));
   if(was&&!hosting&&room)room.presence({h:null,s:null}).catch(()=>{});
 }
-const NET=window.farmNet,ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-let code=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5),mine0=false,seen=false;
+// ---- lobbies. Each has a 5-character code. A public one also appears in the list on the first screen.
+const NET=window.farmNet,ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',CODE=/^[A-HJKMNP-Z2-9]{5}$/,tidy=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),v=>ABC[v%ABC.length]).join('');
-const alone=()=>{room=null;peers=[];if(!hosting){hosting=true;G=JSON.parse(JSON.stringify(G))}};
-function connect(){
-  if(!NET?.ready){net='off';return}
-  net='wait';seen=false;let late=setTimeout(()=>{if(net==='wait'){net='off'}},12000);
-  const rm=NET.join(code,ch=>{if(room!==rm&&net!=='on')return;peers=ch.peers;const m=peers[0];
-    if(myId!==m.peer){if(G.pc[myId]&&hosting){G.pc[m.peer]=G.pc[myId];delete G.pc[myId]}if(av[myId]){av[m.peer]=av[myId];delete av[myId]}myId=m.peer}
-    if(peers.length>1)seen=true;if(room!==rm){room=rm;share()}},
-  up=>{if(up){clearTimeout(late);listenUntil=Date.now()+(mine0&&!seen?400:3000);net='on'}else if(net==='on'){net='wait';late=setTimeout(()=>{if(net==='wait')net='off'},12000)}});
+let code=tidy(new URLSearchParams(location.search).get('room')||location.hash.slice(1)),mine0=false,seen=false,conn=null,turn=0,pubNew=0,titleMsg='',told=false,lobs=[],unwatch=null;
+if(!CODE.test(code))code='';
+function connect(pause){
+  net='wait';seen=false;const my=++turn;let late=setTimeout(()=>{if(my===turn&&net==='wait')net='off'},12000);
+  Promise.resolve(NET.wait).then(()=>{if(my!==turn)return;if(!NET.ready){net='off';return}
+    conn=NET.join(code,ch=>{if(my!==turn)return;const m=ch.peers.find(p=>p.sameTab);if(!m)return;peers=ch.peers;
+      if(myId!==m.peer){if(G.pc[myId]&&hosting){G.pc[m.peer]=G.pc[myId];delete G.pc[myId]}if(av[myId]){av[m.peer]=av[myId];delete av[myId]}myId=m.peer}
+      if(peers.some(p=>!p.sameTab&&p.presence.p===1))seen=true;if(!room){room=conn;share()}},
+    up=>{if(my!==turn)return;if(up){clearTimeout(late);listenUntil=Date.now()+(pause||(mine0&&!seen?400:3000));net='on'}
+      else if(up===null){clearTimeout(late);net='off'}else if(net==='on'){net='wait';late=setTimeout(()=>{if(my===turn&&net==='wait')net='off'},12000)}})});
 }
-const link=()=>location.origin+location.pathname+'?room='+code;
+function leave(msg=''){
+  tell(null);turn++;conn?.leave();conn=room=null;peers=[];joined=false;hosting=true;seen=mine0=full=false;code='';myId='me';net='off';
+  setStage(0);G=newG();src=null;me.rd=0;me.job=-1;me.at=Date.now();savedKey='';panel='';mapOn=false;for(const k in av)delete av[k];
+  try{sessionStorage.removeItem('fbf-own')}catch{}NET.mark('');titleMsg=msg;ver++;watch();
+}
+// open lobbies, for the first screen
+const lobOk=l=>l&&typeof l==='object'&&CODE.test(l.c)&&Number.isInteger(l.p)&&l.p>0&&l.p<=99&&typeof l.n==='string'&&typeof l.s==='string'&&/^([1-4]-[1-5])?$/.test(l.s);
+function watch(){if(unwatch||!NET.ready)return;lobs=[];unwatch=NET.list(a=>{const m={};for(const l of a)if(lobOk(l))m[l.c]=l;lobs=Object.values(m).sort((a,b)=>(a.p>=MAXP)-(b.p>=MAXP)||!!a.s-!!b.s||b.p-a.p).slice(0,30)})}
+function tell(i){if(!i&&!told)return;told=!!i;NET.announce(i)}
+const beacon=()=>tell(room&&hosting&&joined&&!me.away&&G.pb&&Date.now()>listenUntil?{c:code,n:(me.n||'Farmer').slice(0,12),p:Math.max(1,Math.min(99,hsL.length)),s:['play','won','lost'].includes(G.ph)?lvName(G.lv):''}:null);
+setInterval(beacon,2000);
+function pubs(){const e=$('pubs');if(!e)return;const h=NET.ready===null?'<p class="note">Connecting...</p>':!NET.ready?'':lobs.length?lobs.map(l=>`<button data-jo="${l.c}" ${l.p>=MAXP?'disabled':''}><b>${esc(l.n.slice(0,12))}'s farm</b><span>${l.p>=MAXP?'Full':l.p+' of '+MAXP}${l.s?', playing '+l.s:', in lobby'}</span><em>${l.p>=MAXP?'':'Join'}</em></button>`).join(''):'<p class="note">No public lobbies right now. Create one, or join with a code.</p>';if(e.innerHTML0!==h){e.innerHTML0=h;e.innerHTML=h}}
 document.addEventListener('visibilitychange',()=>{me.away=document.hidden?1:0;if(!document.hidden){me.at=Date.now();listenUntil=Date.now()+1500}
   if(room&&document.hidden&&humans().length){room.presence({h:null,s:null,away:1}).catch(()=>{});hosting=false}else share()});
 setInterval(share,1500);
@@ -756,7 +773,7 @@ $('rec').onclick=()=>{rec=-1;ui()};
 $('crewBtn').onclick=()=>{panel=panel==='crew'?'':'crew';over()};
 
 const crewList=()=>`<ul class="crew">${crewL.map(w=>`<li class="${w.bot?'bot':''}">${pimg(w.pi)||`<i style="background:${COL[w.c]}"></i>`}<span>${esc(w.name)}${w.me?' (you)':w.bot?' (bot)':''}</span>${G.ph==='lobby'?'':`<b>${Math.round(+(G.pc[w.id]||[])[1]||0)}</b>`}</li>`).join('')}</ul>`;
-const live=()=>`<p class="note">${net==='wait'?'Connecting...':room?(hsL.length>1?`${Math.min(MAXP,hsL.length)} players here now.`:'Nobody else is here yet. Tap Invite, or play with bots.'):NET?.ready?'Could not connect. Check your internet, or play here with bots.':'Playing on this phone only. Bots fill the crew.'}</p>`;
+const live=()=>`<p class="note">${net==='wait'?'Connecting...':room?(hsL.length>1?`${Math.min(MAXP,hsL.length)} players here now.`:'Nobody else is here yet. Share your code, or play with bots.'):NET.ready?'Could not connect. Check your internet, or play here with bots.':'Playing on this phone only. Bots fill the crew.'}</p>`;
 const FACES={},face=(w,z=2)=>{const st=STYLE.test(w.st)?w.st:plain(w.c,w.id),k=(w.bot?'b'+w.c:st)+z;return FACES[k]||=(()=>{const q=document.createElement('canvas');q.width=44*z;q.height=52*z;const c=q.getContext('2d');c.scale(z,z);farmer(c,{c:w.c,st,id:w.id,bot:w.bot,h:0},{x:22,y:49,f:1,t:0});return q.toDataURL()})()};
 const purl=p=>NET?.account.url(p)||'',PIC={},pic=p=>{const u=purl(p);if(!u)return null;if(!PIC[p]){const i=PIC[p]=new Image();i.src=u}const i=PIC[p];return i.complete&&i.naturalWidth?i:null},pimg=(p,k='pic')=>purl(p)?`<img class="${k}" src="${esc(purl(p))}" alt="" onerror="this.remove()">`:'';
 const day=t=>{try{return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}catch{return''}};
@@ -770,33 +787,35 @@ const LAND=(()=>{let z=9;const rn=()=>(z=(z*16807)%2147483647)/2147483647,f=(n,c
     o+='</svg>'});
   const p='M'+NODE.map(q=>q.map(Math.round).join(' ')).join(' L');return`<svg class="land" viewBox="0 0 1560 216" aria-hidden="true">${o}<path d="${p}" fill="none" stroke="#7a4a28" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/><path d="${p}" fill="none" stroke="#f3dfb5" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 15"/></svg>`})();
 const TRUCK='<svg viewBox="0 0 40 24" style="position:absolute;width:44px;height:26px;pointer-events:none;left:LEFT;top:TOP" aria-hidden="true"><rect x="1" y="3" width="22" height="14" rx="2" fill="#f2a71b" stroke="#3b2416"/><path d="M23 6h8l6 6v5H23z" fill="#2f7fd6" stroke="#3b2416"/><circle cx="9" cy="18" r="4" fill="#2c3034"/><circle cx="30" cy="18" r="4" fill="#2c3034"/></svg>';
+const PUBT=['Only friends with your code can join.','Anyone can see your lobby and join.'];
 let cardKey='',mapAt=-1;
 function over(){
+  if(joined&&!mine0&&!seen&&(net==='off'||net==='on'&&Date.now()>listenUntil))leave(net==='off'?(NET.ready?'Could not connect. Check your internet and try again.':'Online play does not work here. You can still create a lobby and play with bots.'):`No open lobby has the code ${code}.`);
   const ph=G.ph;let k=view&&(!joined||ph!=='play')?view:!joined?'title':ph!=='play'?(panel==='how'?'how':ph):panel==='crew'?'crew':'';
   $('ov').hidden=!k;if(!k){cardKey='';return}
   let h='';
-  if(['title','login','signup','look'].includes(k)){
+  if(['title','login','signup','verify','look'].includes(k)){
     const base=k;k+='#'+ver;if(cardKey===k)return;const typed=$('name')?.value;
     if(base==='login'||base==='signup'){const up=base==='signup';
-      h=`<h2>${up?'Create account':'Log in'}</h2><p>${up?'Keep your saves, picture and avatar on any phone.':'Welcome back to the farm.'}</p><form id="auth" data-up="${up?1:''}">${up?`<label for="an">Player name</label><input id="an" name="nickname" maxlength="12" autocomplete="nickname" required value="${esc(me.n)}">`:''}<label for="ae">Email</label><input id="ae" name="email" type="email" autocomplete="username" inputmode="email" required><label for="ap">Password${up?', at least 8 characters':''}</label><input id="ap" name="password" type="password" minlength="${up?8:1}" maxlength="72" autocomplete="${up?'new-password':'current-password'}" required><p class="err" id="amsg" role="alert">${esc(amsg)}</p><button class="go">${up?'Create account':'Log in'}</button></form><button class="link" data-vw="${up?'login':'signup'}">${up?'I already have an account':'Create an account'}</button><button class="link" data-vw="">Back</button>`}
+      h=`<h2>${up?'Create account':'Log in'}</h2><p>${up?'Keep your saves, picture and avatar on any phone.':'Welcome back to the farm.'}</p><form id="auth" data-up="${up?1:''}">${up?`<label for="an">Player name</label><input id="an" name="nickname" maxlength="12" autocomplete="nickname" required value="${esc(me.n)}">`:''}<label for="ae">Email</label><input id="ae" name="email" type="email" autocomplete="username" inputmode="email" required value="${esc(mailTo)}"><label for="ap">Password${up?', at least 8 characters':''}</label><input id="ap" name="password" type="password" minlength="${up?8:1}" maxlength="72" autocomplete="${up?'new-password':'current-password'}" required><p class="err" id="amsg" role="alert">${esc(amsg)}</p><button class="go">${up?'Create account':'Log in'}</button></form><button class="link" data-vw="${up?'login':'signup'}">${up?'I already have an account':'Create an account'}</button><button class="link" data-vw="">Back</button>`}
+    else if(base==='verify')h=`<h2>Check your email</h2><p>We sent a link to<br><b>${esc(mailTo)}</b></p><p class="note">Open it to verify your account and start playing with it. If you do not see it, look in your spam folder.</p><p class="err" id="amsg" role="status">${esc(amsg)}</p><button class="go" data-vw="login">I verified it, log in</button><button class="plain" data-a="resend">Send the link again</button><button class="link" data-vw="signup">Use a different email</button><button class="link" data-vw="">Play as a guest</button>`;
     else if(base==='look'){
       h=`<h2>My look</h2><div class="prev"><img id="big" src="${face({st:me.st,c:me.c,id:'me'},5)}" alt="Your farmer">${pimg(me.pi)}</div>${user?`<div class="two"><label class="file">${me.pi?'Change picture':'Add picture'}<input type="file" id="file" accept="image/*"></label><button data-a="nopic" ${me.pi?'':'disabled style="opacity:.5"'}>Remove picture</button></div>`:NET?.ready?'<p class="note">Log in to add your own picture.</p>':''}
       ${joined?'':`<label for="ln">Player name</label><input id="ln" maxlength="12" autocomplete="off" value="${esc(me.n)}">`}
       ${PART.map(([n,m],p)=>`<div class="row"><span>${n}</span><div>${Array.from({length:m},(_,x)=>{const st=me.st.slice(0,p)+x+me.st.slice(p+1),sw=[SKIN,COL,0,0,HAIRC,PANT][p];return`<button data-p="${p}" data-x="${x}" class="${+me.st[p]===x?'on':''}" aria-label="${n}: ${PNAME[p][x]}" aria-pressed="${+me.st[p]===x}">${sw?`<i style="background:${sw[x]}"></i>`:`<img src="${face({st,c:0,id:'me'})}" alt="">`}</button>`}).join('')}</div></div>`).join('')}
       <p class="err" id="amsg" role="status">${esc(amsg)}</p><button class="go" data-a="savelook">Save</button><button class="link" data-a="undolook">Cancel</button>`}
-    else h=`<h1>Full Basket Farm</h1><p>One farm, one crew of 5 to 15. Grow it, chop it, cook it and serve it before time runs out.</p><div class="acct">${user&&pimg(me.pi)||`<img src="${face({st:me.st,c:me.c,id:'me'},3)}" alt="">`}<div><b>${user?esc(me.n||'Farmer'):'Guest'}</b>${user?esc(user.email||''):'Playing without an account'}</div><button data-vw="look">My look</button></div>${NET?.ready?(user?'':'<div class="two"><button data-vw="login">Log in</button><button data-vw="signup">Create account</button></div>'):''}<label for="name">Your name</label><input id="name" maxlength="12" autocomplete="off" placeholder="Farmer" value="${esc(typed??me.n)}">${code?`<button class="go" data-a="join">Join room ${code}</button><button class="link" data-a="fresh">Use a different room</button>`:`<button class="go" data-a="create">Create a room</button><label for="code" style="margin-top:14px">Or join a friend's room</label><div class="join"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="Room code"><button data-a="enter">Join</button></div>`}${NET?.ready?'':'<p class="note">Online play is not set up yet. You can still play with bots.</p>'}${user?'<button class="link" data-a="logout">Log out</button>':''}`}
+    else h=`<h1>Full Basket Farm</h1><p>One farm, one crew of 5 to 15. Grow it, chop it, cook it and serve it before time runs out.</p><div class="acct">${user&&pimg(me.pi)||`<img src="${face({st:me.st,c:me.c,id:'me'},3)}" alt="">`}<div><b>${user?esc(me.n||'Farmer'):'Guest'}</b>${user?esc(user.email||''):'Playing without an account'}</div><button data-vw="look">My look</button></div>${NET?.ready?(user?'':'<div class="two"><button data-vw="login">Log in</button><button data-vw="signup">Create account</button></div>'):''}<label for="name">Your name</label><input id="name" maxlength="12" autocomplete="off" placeholder="Farmer" value="${esc(typed??me.n)}">${code?`<button class="go" data-a="join">Join lobby ${code}</button><button class="link" data-a="fresh">Choose a different lobby</button>`:`${titleMsg?`<p class="bad" role="alert">${esc(titleMsg)}</p>`:''}<div class="seg" role="group" aria-label="Who can find your lobby"><button data-np="0" class="${pubNew?'':'on'}" aria-pressed="${!pubNew}">Private</button><button data-np="1" class="${pubNew?'on':''}" aria-pressed="${!!pubNew}">Public</button></div><p class="note" id="npn">${pubNew?PUBT[1]:PUBT[0]}</p><button class="go" data-a="create">Create a lobby</button><label class="sub" for="code">Join with a code</label><div class="join"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="Lobby code"><button data-a="enter">Join</button></div><b class="sub">Public lobbies</b><div id="pubs"></div>`}${NET.ready===false?'<p class="note">Online play is not set up yet. You can still play with bots.</p>':''}${user?'<button class="link" data-a="logout">Log out</button>':''}`}
   else{
     const btn=(t,a='start')=>`<button class="go" data-a="${a}">${t}</button>`;
     const size=hosting?`<div class="step"><span>Crew size</span><div><button data-a="less" aria-label="Smaller crew">−</button>${G.n}<button data-a="more" aria-label="Bigger crew">+</button></div></div>`:'';
     const wait=t=>`<p class="note">${esc(lead())} ${t}</p>`;
     if(k==='lobby'){const real=crewL.filter(w=>!w.bot),bots=crewL.length-real.length,un=hsL.filter(x=>!x.me&&!x.rd).map(x=>x.name);
-      h=`<h2>Lobby</h2>${NET?.ready?`<div class="room"><b>${code}</b><button data-a="share">Invite</button></div>`:''}<ul class="party">${crewL.map(w=>{const L0=w.me?hosting:w.host;return`<li class="${w.bot?'bot':L0||w.rd?'ok':''}"><img src="${face(w)}" alt="">${pimg(w.pi)}${esc(w.name)}<em>${w.bot?'Bot':L0?'Lead':w.rd?'Ready':'Waiting'}</em></li>`}).join('')}</ul>${live()}`;
-      const joining=!mine0&&!seen&&net!=='off'&&(net==='wait'||Date.now()<listenUntil);
-      if(joining)h=`<h2>Joining ${code}</h2><p class="note">Finding your friends...</p>`;
+      h=`<h2>Lobby</h2>${NET.ready?`<div class="room"><b>${code}</b><button data-a="share">${NET.link(code)?'Invite':'Copy code'}</button></div>${hosting?`<div class="seg" role="group" aria-label="Who can find this lobby"><button data-pb="0" class="${G.pb?'':'on'}" aria-pressed="${!G.pb}">Private</button><button data-pb="1" class="${G.pb?'on':''}" aria-pressed="${!!G.pb}">Public</button></div>`:''}<p class="note">${hosting?PUBT[G.pb]:G.pb?'Public lobby':'Private lobby'}</p>`:''}<ul class="party">${crewL.map(w=>{const L0=w.me?hosting:w.host;return`<li class="${w.bot?'bot':L0||w.rd?'ok':''}"><img src="${face(w)}" alt="">${pimg(w.pi)}${esc(w.name)}<em>${w.bot?'Bot':L0?'Lead':w.rd?'Ready':'Waiting'}</em></li>`}).join('')}</ul>${live()}`;
+      if(!mine0&&!seen&&net!=='off')h=`<h2>Joining ${code}</h2><p class="note">Looking for this lobby...</p>`;
       else if(hosting){const sv=saves.find(x=>x.id===pickSave);
         h+=`<div class="saves">${saves.map(x=>`<div><button data-sv="${x.id}" class="${pickSave===x.id?'on':''}"><b>Continue at ${lvName(reachLv(x.pg))}</b>${total(x.pg)} of 60 stars, ${esc(day(x.at))}${Array.isArray(x.who)&&x.who.length?' with '+esc(x.who.slice(0,3).join(', ')):''}<br>Save code: ${x.id}${x.on?', saved online':''}</button><button class="del ${delAsk===x.id?'ask':''}" data-del="${x.id}">${delAsk===x.id?'Tap again':'Delete'}</button></div>`).join('')}<div><button data-sv="" class="${sv?'':'on'}"><b>New game</b>Start from level 1-1</button></div></div>${NET?.ready?`<div class="join" style="margin-top:8px"><input id="sid" maxlength="12" autocomplete="off" autocapitalize="none" placeholder="Save code" aria-label="Save code" value="" style="text-transform:none;letter-spacing:0"><button data-a="find">Load</button></div><p class="note">${esc(findMsg||'Have a save on another phone? Type its code.')}</p>`:''}${size}${un.length?`<p class="note">Not ready yet: ${esc(un.join(', '))}</p>`:''}${btn(sv?'Continue game':'Start new game','open')}`}
       else h+=wait('is choosing the game.')+`<button class="${me.rd?'plain':'go'}" data-a="ready">${me.rd?'Ready! Tap to undo':'I am ready'}</button>`;
-      h+='<button class="link" data-vw="look">My look</button><button class="link" data-a="how">How to play</button>'}
+      h+='<button class="link" data-vw="look">My look</button><button class="link" data-a="how">How to play</button><button class="link" data-a="leave">Leave lobby</button>'}
     if(k==='map'){const pg=G.pg,lv=G.sel,ok=unlocked(pg,lv),gl=goals(G.n,lv),far=reachLv(pg),A=SETS[stg(lv)];
       h=`<h2>World map</h2><div class="wm" tabindex="-1"><div>${LAND}${STAGE.map((q,i)=>`${i&&!unlocked(pg,i*5)?`<i style="left:${i*385+10}px;width:${i===3?395:385}px"></i>`:''}<b style="left:${i*390+14}px">${q.n}${unlocked(pg,i*5)?'':': locked'}</b>`).join('')}${NODE.map((q,x)=>`<button data-v="${x}" style="left:${Math.round(q[0])}px;top:${Math.round(q[1])}px" class="${lv===x?'on':''} ${unlocked(pg,x)?'':'lk'}" aria-label="Level ${lvName(x)}${unlocked(pg,x)?'':', locked'}">${lvName(x)}<span>${+pg[x]?[0,1,2].map(k=>STAR(k<+pg[x])).join(''):''}</span></button>`).join('')}${TRUCK.replace('LEFT',Math.round(NODE[lv][0]-22)+'px').replace('TOP',Math.round(NODE[lv][1]-53)+'px')}</div></div>
       <div class="info"><b>${lvName(lv)} ${NAMES[stg(lv)][sub(lv)]}</b><div>${menu(lv).map(d=>`<img src="${pics(stg(lv))[food(d)]}" alt="${A.label[food(d)]}">`).join('')}</div>${menu(lv).map(d=>A.label[food(d)]).join(', ')}<br>${STAGE[stg(lv)].rule}<br>${KNOTE[KITCHEN[lv]]}<br>${Math.floor(TIME[sub(lv)]/60)}:${String(TIME[sub(lv)]%60).padStart(2,'0')} minutes. Stars at ${gl.join(', ')} coins</div>
@@ -804,7 +823,7 @@ function over(){
     if(k==='how')h=`<h2>How to play</h2><ul class="how"><li>${im(1)}Farm: plant, water and harvest into the crates</li><li><img src="${pics(0)[20]}" alt="">Catch: chase the animals in the pen and grab one</li><li>${im(11)}Prep: carry one item at a time and chop it</li><li>${im(7)}Cook: fill a pot, then take it before it burns. Burnt pots catch fire</li><li>${im(10)}Serve oldest orders first for bigger tips</li><li>${im(5)}Tap an order to see its recipe</li></ul><p class="note">Drag anywhere to walk. Press the red button to act. Follow the yellow arrow if you are lost.</p><button class="plain" data-a="back">Back</button>`;
     if(k==='won')h=`<h2>Level ${lvName(G.lv)} done!</h2>${sum()}${crewList()}${G.lv<19?'':'<p>You finished every level!</p>'}${hosting?(G.lv<19?btn('Next: '+lvName(G.lv+1),'next'):'')+'<button class="plain" data-a="levels">World map</button>':wait('picks what is next.')}`;
     if(k==='lost')h=`<h2>Time is up!</h2>${sum()}${crewList()}${hosting?btn('Try '+lvName(G.lv)+' again','again')+'<button class="plain" data-a="levels">World map</button>':wait('picks what is next.')}`;
-    if(k==='crew')h=`<h2>The crew</h2>${live()}${crewList()}<button class="plain" data-a="close">Back to work</button>`;
+    if(k==='crew')h=`<h2>The crew</h2>${live()}${crewList()}<button class="plain" data-a="close">Back to work</button><button class="link" data-a="leave">Leave game</button>`;
   }
   if(cardKey===k&&lastHtml.card===h)return;const sc=$('card').querySelector('.crew')?.scrollTop,ml=$('card').querySelector('.wm')?.scrollLeft,ss=$('card').querySelector('.saves')?.scrollTop;
   if(cardKey!==k){$('card').innerHTML=`<div id="cb"></div>`;cardKey=k}
@@ -815,19 +834,24 @@ function over(){
 $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.vw!==undefined){if($('name'))me.n=$('name').value.trim().slice(0,12);amsg='';view=d.vw;ver++;if(view==='look')old={st:me.st,n:me.n};return over()}
   if(d.p){me.st=me.st.slice(0,+d.p)+d.x+me.st.slice(+d.p+1);me.c=+me.st[1];share();$('big').src=face({st:me.st,c:me.c,id:'me'},5);b.parentNode.querySelectorAll('button').forEach(q=>{q.classList.toggle('on',q===b);q.setAttribute('aria-pressed',q===b)});const st0=me.st;$('card').querySelectorAll('.row img').forEach(i=>{const q=i.parentNode.dataset;i.src=face({st:st0.slice(0,+q.p)+q.x+st0.slice(+q.p+1),c:0,id:'me'})});return}
+  if(d.a==='resend'){const w=Math.ceil((mailAt+60000-Date.now())/1000);if(w>0)return note(`Wait ${w} seconds before sending another one.`);mailAt=Date.now();note('Sending...');NET.account.resend(mailTo).then(()=>note('Sent. Use the newest email.'),x=>{mailAt=0;note(NET.account.say(x))});return}
   if(d.a==='undolook'){me.st=old.st;me.n=old.n;me.c=+me.st[1];share();view='';ver++;return over()}
   if(d.a==='savelook'){if($('ln'))me.n=$('ln').value.trim().slice(0,12)||'Farmer';keepMe();share();if(!user){view='';ver++;return over()}
     note('Saving...');NET.account.setProfile(me.n,me.st,me.pi||null).then(()=>{view='';ver++;toast('Saved');over()},()=>note('Could not save. Try again.'));return}
   if(d.a==='nopic'){const p=me.pi;if(!p)return;note('Removing...');NET.account.setProfile(me.n||'Farmer',me.st,null).then(()=>{me.pi='';share();NET.account.dropPicture().catch(()=>{});amsg='Picture removed.';ver++;over()},()=>note('Could not remove it. Try again.'));return}
   if(d.a==='logout'){NET.account.signOut().catch(()=>{}).then(()=>{user=null;me.pi='';saves=saves.filter(x=>!x.on);pickSave=saves[0]?.id||'';store();ver++;over()});return}
-  if(d.a==='fresh'){code='';history.replaceState(null,'',location.pathname);me.n=$('name').value;cardKey='';return over()}
-  if(d.a==='create'||d.a==='enter'||d.a==='join'){
-    if(d.a==='enter'){const v=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length!==5){$('code').focus();return toast('Room codes have 5 letters or numbers')}code=v}
-    if(d.a==='create'){code=newCode();mine0=true}
-    if(NET?.ready)history.replaceState(null,'','?room='+code);connect();syncSaves();d.a==='join'||(b.dataset.a='join')}
-  if(d.a==='share'){const u=link();if(navigator.share)navigator.share({title:'Full Basket Farm',text:'Join my farm! Room '+code,url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>{b.textContent='Link copied'},()=>{b.textContent=code})}
   if(d.a==='find'){const v=$('sid').value.trim().toLowerCase();if(!/^[a-z0-9]{4,12}$/.test(v)){findMsg='That does not look like a save code.'}else{findMsg='Looking...';pull([v]).then(q=>{findMsg=q.length?'Save loaded.':'No save has that code.';if(q.length)pickSave=v},()=>{findMsg='Could not reach the server. Try again.'})}}
-  if(d.a==='join'){me.n=$('name').value.trim().slice(0,12)||'Farmer';me.at=Date.now();joined=true;panel='';keepMe();share()}
+  if(d.a==='fresh'){code='';NET.mark('');ver++;return over()}
+  if(d.np){pubNew=+d.np;b.parentNode.querySelectorAll('button').forEach(q=>{q.classList.toggle('on',q===b);q.setAttribute('aria-pressed',q===b)});$('npn').textContent=PUBT[pubNew];return}
+  if(d.pb&&hosting){G.pb=+d.pb;beacon()}
+  if(d.a==='leave'){leave();return over()}
+  if(d.a==='share'){const u=NET.link(code),done=t=>{b.textContent=t;setTimeout(()=>{lastHtml.card=''},1500)};if(u&&navigator.share)navigator.share({title:'Full Basket Farm',text:'Join my farm! Lobby code '+code,url:u}).catch(()=>{});else Promise.resolve(navigator.clipboard?.writeText(u||code)).then(()=>done('Copied'),()=>done('Copy it by hand'));return}
+  if(d.jo||d.a==='create'||d.a==='enter'||d.a==='join'){
+    if(d.a==='enter'){const v=tidy($('code').value);if(!CODE.test(v)){titleMsg='Check the code. It has 5 letters and numbers.';ver++;return over()}code=v}
+    if(d.jo)code=d.jo;let own='';try{own=sessionStorage.getItem('fbf-own')}catch{}mine0=own===code;
+    if(d.a==='create'){code=newCode();mine0=true;G.pb=pubNew;try{sessionStorage.setItem('fbf-own',code)}catch{}}
+    titleMsg='';NET.mark(code);unwatch?.();unwatch=null;connect();syncSaves();
+    me.n=$('name').value.trim().slice(0,12)||'Farmer';me.at=Date.now();joined=true;panel='';keepMe();share()}
   const playLv=lv=>{if(hosting&&G.ph!=='play'&&unlocked(G.pg,lv))startDay(G,lv)};
   if(d.del){if(delAsk===d.del){if(user)NET.account.unlink(d.del).catch(()=>{});saves=saves.filter(x=>x.id!==d.del);store();delAsk='';if(pickSave===d.del)pickSave=saves[0]?.id||''}else delAsk=d.del}else delAsk='';
   if(d.sv!==undefined)pickSave=d.sv;
@@ -851,13 +875,13 @@ async function enter(name){
   user=await NET.account.user();if(!user)return;
   const p=await NET.account.profile();
   if(p&&STYLE.test(p.style)){me.n=p.name;me.st=p.style;me.c=+me.st[1];me.pi=purl(p.picture)?p.picture:''}
-  else{if(name)me.n=name;await NET.account.setProfile(me.n||'Farmer',me.st,null)}
+  else{const n0=name||user.user_metadata?.name;if(typeof n0==='string'&&n0.trim())me.n=n0.trim().slice(0,12);await NET.account.setProfile(me.n||'Farmer',me.st,null)}
   keepMe();share();await linkSaves();ver++;over()}
 async function linkSaves(){try{for(const x of saves)if(!x.on)await push(x);if(saves.length)await NET.account.link(saves.map(x=>x.id));add(await NET.account.mine());if(!saves.some(x=>x.id===pickSave))pickSave=saves[0]?.id||''}catch{}}
 $('card').addEventListener('submit',async e=>{e.preventDefault();if(e.target.id!=='auth'||busyA)return;const up=!!e.target.dataset.up,em=$('ae').value.trim(),pw=$('ap').value,nm=up?$('an').value.trim().slice(0,12)||'Farmer':'';
-  busyA=true;note(up?'Creating your account...':'Logging in...');
-  try{if(up){const q=await NET.account.signUp(em,pw);if(q==='confirm'){me.n=nm;keepMe();view='login';amsg='Almost done. Open the link in your email, then log in.';ver++;busyA=false;return over()}}else await NET.account.signIn(em,pw);
-    view=up?'look':'';amsg='';try{await enter(nm)}catch{user=await NET.account.user();toast('Signed in, but your profile did not load');ver++}old={st:me.st,n:me.n};over()}catch(x){note(NET.account.say(x))}busyA=false});
+  mailTo=em;busyA=true;note(up?'Creating your account...':'Logging in...');
+  try{if(up){const q=await NET.account.signUp(em,pw,nm);if(q==='confirm'){me.n=nm;keepMe();mailAt=Date.now();view='verify';amsg='';ver++;busyA=false;return over()}}else await NET.account.signIn(em,pw);
+    view=up?'look':'';amsg='';try{await enter(nm)}catch{user=await NET.account.user();toast('Signed in, but your profile did not load');ver++}old={st:me.st,n:me.n};over()}catch(x){if(!up&&(x?.code==='email_not_confirmed'||/not confirmed/i.test(x?.message||''))){view='verify';amsg='Verify your email before logging in.';ver++;over()}else note(NET.account.say(x))}busyA=false});
 $('card').addEventListener('change',async e=>{if(e.target.id!=='file'||!e.target.files[0]||busyA)return;busyA=true;note('Uploading...');
   try{const f=e.target.files[0],u=URL.createObjectURL(f),i=new Image();i.src=u;await i.decode();const z=Math.min(i.naturalWidth,i.naturalHeight),q=document.createElement('canvas');q.width=q.height=256;const c=q.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,256,256);c.drawImage(i,(i.naturalWidth-z)/2,(i.naturalHeight-z)/2,z,z,0,0,256,256);URL.revokeObjectURL(u);
     const blob=await new Promise(k=>q.toBlob(k,'image/jpeg',.86));if(!blob)throw 0;
@@ -888,15 +912,18 @@ function frameLogic(dt){
 let last=0,uiT=0;
 function loop(now){
   const dt=Math.min(.1,(now-last)/1000||0);last=now;
-  try{frameLogic(dt);draw(crewL,now);if(now-uiT>120){uiT=now;ui();over()}}catch(e){console.error(e);if(!hosting){setStage(0);G=newG()}}
+  try{frameLogic(dt);draw(crewL,now);if(now-uiT>120){uiT=now;ui();over();pubs()}}catch(e){console.error(e);if(!hosting){setStage(0);G=newG()}}
   requestAnimationFrame(loop);
 }
 const ro=new ResizeObserver(paint);ro.observe($('stage'));
 function boot(d){
-  if(d&&d.me){Object.assign(me,d.me);joined=!!d.joined;if(good(d.G))G=d.G;panel=''}
+  if(d&&d.me){Object.assign(me,d.me);joined=!!d.joined;if(CODE.test(d.code))code=d.code;if(good(d.G))G=d.G;panel=''}
 
-  paint();ui();over();requestAnimationFrame(loop);
+  paint();ui();over();requestAnimationFrame(loop);if(joined&&code){mine0=true;connect(3000)}else{joined=false;watch()}
 }
-boot();if(NET?.ready)enter().catch(()=>{});
+boot();
+if(NET?.ready){const f=NET.account.fromEmail;
+  if(f.error){view='login';amsg='That link has expired or was already used. Log in, and we can send a new one.';NET.mark(code);ver++;over()}
+  enter().then(()=>{if(user&&f.type==='signup'){view='look';amsg='Email verified. Welcome to the farm!';old={st:me.st,n:me.n};ver++;over()}}).catch(()=>{})}
 }
 </script></body></html>

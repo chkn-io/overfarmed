@@ -2,6 +2,8 @@
 (() => {
   const cfg = window.GAME_CONFIG || {};
   const ready = !!(cfg.url && cfg.anonKey && window.supabase);
+  // what an email link brought back: 'signup' after a good one, or an error code
+  const back = new URLSearchParams(location.hash.slice(1)), fromEmail = { type: back.get('access_token') ? back.get('type') || '' : '', error: back.get('error_code') || back.get('error') || '' };
   const client = ready ? window.supabase.createClient(cfg.url, cfg.anonKey, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'fbf-login' },
     realtime: { params: { eventsPerSecond: 30 } },
@@ -94,13 +96,15 @@
     say,
     async user() { if (!client) return null; const { data } = await client.auth.getSession(); return data.session?.user || null; },
     // returns 'in' when signed in at once, or 'confirm' when an email must be confirmed first
-    async signUp(email, password) {
-      const { data, error } = await client.auth.signUp({ email, password });
+    async signUp(email, password, name) {
+      const { data, error } = await client.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname, data: { name } } });
       if (error) throw error;
       if (data.session) return 'in';
       if (data.user && data.user.identities && !data.user.identities.length) throw { code: 'user_already_exists' };
       return 'confirm';
     },
+    async resend(email) { const { error } = await client.auth.resend({ type: 'signup', email, options: { emailRedirectTo: location.origin + location.pathname } }); if (error) throw error; },
+    fromEmail,
     async signIn(email, password) { const { error } = await client.auth.signInWithPassword({ email, password }); if (error) throw error; },
     async signOut() { await client.auth.signOut({ scope: 'local' }); },
     async profile() { return (await rpc('farm_profile'))?.[0] || null; },
@@ -119,5 +123,33 @@
     // other players send only a path, so a picture can never point to another website
     url: (p) => (cfg.url && typeof p === 'string' && PICTURE.test(p) ? cfg.url + '/storage/v1/object/public/farm-pictures/' + p : ''),
   };
-  window.farmNet = { ready, join, load, save, account };
+
+  // ---- public lobbies: leads announce theirs on one shared channel, and the first screen listens
+  let board = null, users = 0, mineNow = null, sentAt = 0, onList = null, beat = 0;
+  const open = new Map();
+  const shout = (event, payload) => { if (board && board.state === 'joined' && client.realtime.isConnected()) board.send({ type: 'broadcast', event, payload }); };
+  const post = () => { if (!mineNow || Date.now() - sentAt < 700) return; sentAt = Date.now(); shout('lob', mineNow); };
+  const show = () => { if (onList) onList([...open.values()].map((v) => v.l)); };
+  const hold = () => {
+    if (++users > 1) return;
+    board = client.channel('farm-lobbies', { config: { broadcast: { self: false, ack: false } } });
+    board.on('broadcast', { event: 'lob' }, ({ payload: l }) => { if (onList && l && typeof l.c === 'string' && l.c.length === 5 && (open.has(l.c) || open.size < 200)) { open.set(l.c, { l, t: Date.now() }); show(); } });
+    board.on('broadcast', { event: 'gone' }, ({ payload: l }) => { if (l && open.delete(l.c)) show(); });
+    board.on('broadcast', { event: 'ask' }, () => setTimeout(post, Math.random() * 600));
+    board.subscribe((s) => { if (s === 'SUBSCRIBED') { sentAt = 0; post(); if (onList) shout('ask', {}); } });
+    beat = setInterval(() => { if (Date.now() - sentAt > 4500) post(); if (onList) { let g = false; for (const [k, v] of open) if (Date.now() - v.t > 11000) g = open.delete(k) || g; if (g) show(); } }, 1000);
+  };
+  const drop = () => { if (--users) return; clearInterval(beat); const b = board; board = null; setTimeout(() => client.removeChannel(b), 250); };
+  const list = (cb) => { open.clear(); onList = cb; hold(); if (users > 1) shout('ask', {}); let on = true; return () => { if (on) { on = false; onList = null; drop(); } }; };
+  const announce = (i) => {
+    if (!client) return;
+    if (!i) { if (mineNow) { shout('gone', { c: mineNow.c }); mineNow = null; drop(); } return; }
+    const first = !mineNow, news = JSON.stringify(i) !== JSON.stringify(mineNow);
+    if (mineNow && mineNow.c !== i.c) shout('gone', { c: mineNow.c });
+    mineNow = i; if (first) hold(); if (news) post();
+  };
+  const mark = (c) => history.replaceState(null, '', location.pathname + (c ? '?room=' + c : ''));
+  const link = (c) => location.origin + location.pathname + '?room=' + c;
+
+  window.farmNet = { ready, join, load, save, account, list, announce, mark, link };
 })();
