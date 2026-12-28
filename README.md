@@ -19,15 +19,23 @@ In Supabase, open SQL Editor and run these two files, in this order:
 1. `setup.sql` saves
 2. `setup-accounts.sql` accounts, avatars and pictures
 
-## 3. Let players sign up without a confirmation email
+## 3. Turn on email verification
 
-Supabase needs an email server (SMTP) to send confirmation emails. Until you have one, set this in the
-Supabase service's environment variables in Coolify, then restart:
+New players must open a link in their email before they can log in. Supabase needs an email service (SMTP)
+to send it. In the Supabase service's environment variables in Coolify, set these, then restart:
 
-    ENABLE_EMAIL_AUTOCONFIRM=true
+    ENABLE_EMAIL_AUTOCONFIRM=false
+    GOTRUE_SITE_URL=https://game.sanmigueldeorion.com
+    ADDITIONAL_REDIRECT_URLS=https://game.sanmigueldeorion.com/**
+    SMTP_HOST=            from your email service
+    SMTP_PORT=587
+    SMTP_USER=            from your email service
+    SMTP_PASS=            from your email service
+    SMTP_ADMIN_EMAIL=     the address emails come from
+    SMTP_SENDER_NAME=Full Basket Farm
 
-Anyone can then sign up with an email they do not own, and nobody can reset a forgotten password by email.
-Set up SMTP and change this to `false` before sharing the game widely.
+If the game uses another address, such as one ending in netlify.app, use that instead.
+If `ENABLE_EMAIL_AUTOCONFIRM` is `true`, players skip verification.
 
 ## 4. Put the game online
 
