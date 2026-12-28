@@ -1,3 +1,5 @@
+<img src="public/logo.svg" alt="Overfarmed" width="360">
+
 # Overfarmed
 
 A co-op farming and cooking game for 5 to 15 players. It uses Supabase for live play and saves.
