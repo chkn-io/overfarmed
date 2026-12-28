@@ -1,4 +1,4 @@
-# Full Basket Farm
+# Overfarmed
 
 A co-op farming and cooking game for 5 to 15 players. It uses Supabase for live play and saves.
 
@@ -32,22 +32,23 @@ to send it. In the Supabase service's environment variables in Coolify, set thes
     SMTP_USER=            from your email service
     SMTP_PASS=            from your email service
     SMTP_ADMIN_EMAIL=     the address emails come from
-    SMTP_SENDER_NAME=Full Basket Farm
+    SMTP_SENDER_NAME=Overfarmed
 
 If the game uses another address, such as one ending in netlify.app, use that instead.
 If `ENABLE_EMAIL_AUTOCONFIRM` is `true`, players skip verification.
 
 ## 4. Put the game online
 
-1. Put this folder in a GitHub repository (these files at the top level).
-2. In Coolify, add a new resource from that repository. Build pack: Dockerfile. Port: 80.
-3. Domain: `https://game.sanmigueldeorion.com` (point its DNS to the same server first).
-4. Environment variables:
-   - `SUPABASE_URL` = `https://supabase-game.sanmigueldeorion.com`
-   - `SUPABASE_ANON_KEY` = your Supabase **anon** key
-5. Deploy.
+On Netlify: import this repository, then add two environment variables and deploy.
+The build settings come from `netlify.toml`.
 
-The anon key is meant to be public. Never use the `service_role` key: the game refuses to start with it.
+- `SUPABASE_URL` = `https://supabase-game.sanmigueldeorion.com`
+- `SUPABASE_ANON_KEY` = the value of `SERVICE_SUPABASEANON_KEY` in Coolify, under your Supabase service's environment variables
+
+The anon key is meant to be public. Never use `SERVICE_SUPABASESERVICE_KEY`: the build stops if you do.
+Without the anon key, the game opens but login and online play stay off.
+
+On Coolify instead: add this repository with build pack Dockerfile, port 80, and the same two variables.
 
 ## Files
 
@@ -55,4 +56,5 @@ The anon key is meant to be public. Never use the `service_role` key: the game r
 - `public/net.js` live rooms and online saves
 - `public/supabase.js` Supabase's own library, version 2.120.0
 - `setup.sql`, `setup-accounts.sql` tables and their access rules
+- `netlify.toml` Netlify build settings
 - `Dockerfile`, `docker/` how the server runs it

@@ -1,4 +1,4 @@
--- Full Basket Farm: online saves.
+-- Overfarmed: online saves.
 -- Run once in Supabase: SQL Editor > New query > paste > Run. Safe to run again.
 
 create table if not exists public.farm_saves (

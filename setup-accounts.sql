@@ -1,4 +1,4 @@
--- Full Basket Farm: accounts, avatars and pictures.
+-- Overfarmed: accounts, avatars and pictures.
 -- Run setup.sql first, then this file, in Supabase > SQL Editor. Safe to run again.
 
 create table if not exists public.farm_profiles (

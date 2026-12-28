@@ -1,0 +1,15 @@
+# Netlify reads this file, so the only things to set there are the two environment variables:
+# SUPABASE_URL and SUPABASE_ANON_KEY (the public "anon" key, never the service one).
+[build]
+  command = "CONFIG_OUT=public/config.js sh docker/40-config.sh"
+  publish = "public"
+
+[build.environment]
+  # The anon key is meant to be public, so Netlify should not block the build over it.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_ANON_KEY"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Content-Type-Options = "nosniff"
