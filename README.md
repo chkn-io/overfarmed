@@ -25,16 +25,16 @@ New players must open a link in their email before they can log in. Supabase nee
 to send it. In the Supabase service's environment variables in Coolify, set these, then restart:
 
     ENABLE_EMAIL_AUTOCONFIRM=false
-    GOTRUE_SITE_URL=https://game.sanmigueldeorion.com
-    ADDITIONAL_REDIRECT_URLS=https://game.sanmigueldeorion.com/**
-    SMTP_HOST=            from your email service
+    GOTRUE_SITE_URL=https://overfarmed.percian.space
+    ADDITIONAL_REDIRECT_URLS=https://overfarmed.percian.space/**
+    SMTP_HOST=smtp.resend.com
     SMTP_PORT=587
-    SMTP_USER=            from your email service
-    SMTP_PASS=            from your email service
-    SMTP_ADMIN_EMAIL=     the address emails come from
+    SMTP_USER=resend
+    SMTP_PASS=your Resend API key
+    SMTP_ADMIN_EMAIL=noreply@percian.space
     SMTP_SENDER_NAME=Overfarmed
 
-If the game uses another address, such as one ending in netlify.app, use that instead.
+This example uses Resend, with `percian.space` verified there first. Another email service works the same way.
 If `ENABLE_EMAIL_AUTOCONFIRM` is `true`, players skip verification.
 
 ## 4. Put the game online
